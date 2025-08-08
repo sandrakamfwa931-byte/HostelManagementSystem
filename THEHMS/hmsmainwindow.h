@@ -2,7 +2,7 @@
 #define HMSMAINWINDOW_H
 
 #include <QMainWindow>
-
+#include "login.h"
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class HMSMainWindow;
@@ -16,8 +16,12 @@ class HMSMainWindow : public QMainWindow
 public:
     HMSMainWindow(QWidget *parent = nullptr);
     ~HMSMainWindow();
+private slots:
+
+    void loginbutton_Clicked();
 
 private:
     Ui::HMSMainWindow *ui;
+    Login *pointerLogin;
 };
 #endif // HMSMAINWINDOW_H

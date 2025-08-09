@@ -2,10 +2,11 @@
 #define DASHBOARD_H
 
 #include <QDialog>
-
-namespace Ui {
-class Dashboard;
-}
+#include <QLabel>
+#include <QPushButton>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QFrame>
 
 class Dashboard : public QDialog
 {
@@ -16,7 +17,11 @@ public:
     ~Dashboard();
 
 private:
-    Ui::Dashboard *ui;
+    QLabel *headerLabel;
+    QLabel *footerLabel;
+    QLabel *centerImage;
+    QVBoxLayout *rightNavLayout;
+    QFrame *rightNavFrame;
 };
 
 #endif // DASHBOARD_H

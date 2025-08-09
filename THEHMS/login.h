@@ -2,10 +2,10 @@
 #define LOGIN_H
 
 #include <QDialog>
-
-namespace Ui {
-class Login;
-}
+#include <QLineEdit>
+#include <QPushButton>
+#include <QLabel>
+#include "dashboard.h"
 
 class Login : public QDialog
 {
@@ -15,8 +15,13 @@ public:
     explicit Login(QWidget *parent = nullptr);
     ~Login();
 
+private slots:
+    void on_btn_submit_login_clicked();
+
 private:
-    Ui::Login *ui;
+    QLineEdit *lineEditUsername;
+    QLineEdit *lineEditPassword;
+    Dashboard *pointerDashboard;
 };
 
 #endif // LOGIN_H

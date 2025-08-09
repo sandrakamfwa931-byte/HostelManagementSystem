@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "login.h"
+#include "dashboard.h"
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class HMSMainWindow;
@@ -23,5 +24,6 @@ private slots:
 private:
     Ui::HMSMainWindow *ui;
     Login *pointerLogin;
+
 };
 #endif // HMSMAINWINDOW_H

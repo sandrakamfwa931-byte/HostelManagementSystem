@@ -19,6 +19,9 @@ set(PROJECT_SOURCES
         hmsmainwindow.cpp
         hmsmainwindow.h
         hmsmainwindow.ui
+        student.cpp
+        student.h
+        student.ui
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -28,6 +31,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         login.h login.cpp login.ui
         dashboard.h dashboard.cpp dashboard.ui
         mydb.h mydb.cpp
+        student.h student.cpp student.ui
+        admininfo.h admininfo.cpp admininfo.ui
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET THEHMS APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

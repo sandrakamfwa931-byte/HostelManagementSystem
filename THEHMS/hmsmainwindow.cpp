@@ -16,11 +16,10 @@ HMSMainWindow::HMSMainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::HMSMainWindow)
 {
-    setWindowTitle("v1.0");
+    setWindowTitle(" v1.0");
     ui->setupUi(this);
     pointerLogin = new Login();
 
-    setWindowTitle("Hostel Management System v1.0");
 
     // Central widget and main layout
     QWidget *centralWidget = new QWidget(this);
@@ -30,16 +29,14 @@ HMSMainWindow::HMSMainWindow(QWidget *parent)
     QVBoxLayout *sideNavLayout = new QVBoxLayout();
     QPushButton *btnClose = new QPushButton("❌ Close");
     QPushButton *btnLogin = new QPushButton("🔐 Login");
-    QPushButton *btnInfo = new QPushButton("ℹ️ Info");
 
     // Styling buttons for a modern look
     QString buttonStyle = "QPushButton { padding: 10px; font-weight: bold; border-radius: 5px; }";
     btnClose->setStyleSheet(buttonStyle + " QPushButton { background-color: #e74c3c; color: white; }");
     btnLogin->setStyleSheet(buttonStyle + " QPushButton { background-color: #3498db; color: white; }");
-    btnInfo->setStyleSheet(buttonStyle + " QPushButton { background-color: #95a5a6; color: white; }");
 
     sideNavLayout->addWidget(btnLogin);
-    sideNavLayout->addWidget(btnInfo);
+
     sideNavLayout->addStretch();
     sideNavLayout->addWidget(btnClose);
 

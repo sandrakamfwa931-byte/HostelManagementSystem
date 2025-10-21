@@ -3,10 +3,10 @@
 
 #include <QDialog>
 #include <QLabel>
+#include <QFrame>
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
-#include <QFrame>
 
 class Dashboard : public QDialog
 {
@@ -19,9 +19,8 @@ public:
 private:
     QLabel *headerLabel;
     QLabel *footerLabel;
-    QLabel *centerImage;
-    QVBoxLayout *rightNavLayout;
     QFrame *rightNavFrame;
+    QVBoxLayout *rightNavLayout;
 };
 
 #endif // DASHBOARD_H

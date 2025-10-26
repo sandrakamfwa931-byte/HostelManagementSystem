@@ -6,16 +6,23 @@
 #include <QPushButton>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+//ui header
+#include "ui_dashboard.h"
 
 Dashboard::Dashboard(QWidget *parent)
     : QDialog(parent)
+    // adding ui  , ui(new Ui::Dashboard)
+    , ui(new Ui::Dashboard)
 {
-    // 🔹 Allow full screen
-   //this->showFullScreen();
+    ///ui setup  ui->setupUi(this);
+    ui->setupUi(this);
+    ptrAdminInfo =new AdminInfo();
+    this->showFullScreen();
+    //setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
     setWindowTitle("v1.0");
 
 
-    // 🔹 Set background image
+    //Set background image
     this->setStyleSheet("QDialog {"
                         "background-image: url('C:/THEHMS/THEHMS/BackImage1.jpg');"
                         "background-repeat: no-repeat;"
@@ -28,63 +35,49 @@ Dashboard::Dashboard(QWidget *parent)
     mainLayout->setContentsMargins(0, 0, 0, 0);
     mainLayout->setSpacing(0);
 
-    // 🔹 Header layout with Exit button
+    //Header layout with Exit button
     QHBoxLayout *headerLayout = new QHBoxLayout();
     headerLayout->setContentsMargins(0, 0, 0, 0);
 
     headerLabel = new QLabel("Lusaka Business and Technical College - Hostel Management System", this);
     headerLabel->setStyleSheet("background-color: #2E86C1; color: white; font-size: 20px; padding: 15px;");
     headerLabel->setAlignment(Qt::AlignCenter);
-
-    //removed closing button here
-    ///
-    /// //
     headerLayout->addWidget(headerLabel);
-    //exit button removed
+
+
     mainLayout->addLayout(headerLayout);
 
-    // 🔹 Center layout
+    // Center layout
     QHBoxLayout *centerLayout = new QHBoxLayout();
 
-    rightNavFrame = new QFrame(this);
-    rightNavFrame->setFixedWidth(250);
-    rightNavFrame->setStyleSheet("background-color: rgba(255, 255, 255, 0.8); border-radius: 10px;");
-    rightNavLayout = new QVBoxLayout(rightNavFrame);
+    NavFrame = new QFrame(this);
+    NavFrame->setFixedWidth(250);
+    NavFrame->setStyleSheet("background-color: rgba(255, 255, 255, 0.8); border-radius: 10px;");
+    NavLayout = new QVBoxLayout(NavFrame);
 
     QStringList navItems = {
-        "🏠 Home",
-        "📝 Student Records",
-        "🛏️ Room Allocation",
-        "📅 Check in/Check out",
-        "📅 Payment status",
-        "⚙️ AdminInfo",
-        "⬅️ Back"
+        "🏠Home",
+        "📝Student Records",
+        "🛏️Room Allocation",
+        "📅Checkin/Checkout",
+        "📅Payment status",
+        "⚙️AdminInfo",
+        "⬅️Back"
     };
 
-    for (const QString &item : navItems) {
-        QPushButton *btn = new QPushButton(item, this);
-        btn->setStyleSheet("padding: 15px; font-size: 16px;");
-        rightNavLayout->addWidget(btn);
-
-        // ✅ Add functionality for Student Records
-        if (item.contains("Student Records")) {
-            connect(btn, &QPushButton::clicked, this, [this]() {
-                student *studentForm = new student(this); // lowercase class name
-                studentForm->setModal(true);
-                studentForm->exec();
-            });
-        }
-        else if (item.contains("Back")) {
-            connect(btn, &QPushButton::clicked, this, &Dashboard::close);
-        }
+    for (const QString &name :  navItems) {
+        QPushButton *button = new QPushButton(name, this);
+        button->setStyleSheet("font-size: 18px; padding: 10px; margin: 5px;");
+        NavLayout->addWidget(button);
+        connect(button, &QPushButton::clicked, this, [this, name]() { on_btn_Dashboard_NavButtons_clicked(name); });
     }
 
-    rightNavLayout->addStretch();
+    NavLayout->addStretch();
     centerLayout->addStretch();
-    centerLayout->addWidget(rightNavFrame);
+    centerLayout->addWidget(NavFrame);
     mainLayout->addLayout(centerLayout);
 
-    // 🔹 Footer
+    //Footer
     footerLabel = new QLabel("© 2025 LBTC Hostel Management System. All rights reserved.", this);
     footerLabel->setStyleSheet("background-color: #2E86C1; color: white; font-size: 14px; padding: 10px;");
     footerLabel->setAlignment(Qt::AlignCenter);
@@ -93,4 +86,25 @@ Dashboard::Dashboard(QWidget *parent)
 
 Dashboard::~Dashboard()
 {
+    delete ui;
+    delete ptrAdminInfo;
+}
+void Dashboard::on_btn_Dashboard_NavButtons_clicked(const QString &navItems) {
+    if (navItems == "🏠Home") {
+        ///
+    } else if(navItems == "📝Student Records"){
+        //
+    }
+
+    else if (navItems == "🛏️Room Allocation") {
+        ///
+    } else if (navItems == "📅Checkin/Checkout") {
+        ///
+    } else if (navItems == "📅Payment status") {
+        //////
+    } else if (navItems == "⚙️AdminInfo") {
+        ptrAdminInfo->show();
+    } else if (navItems == "⬅️Back") {
+        this->close();
+    }
 }

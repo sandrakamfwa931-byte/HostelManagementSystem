@@ -13,19 +13,6 @@
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
-  <widget class="QPushButton" name="pushButton">
-   <property name="geometry">
-    <rect>
-     <x>14</x>
-     <y>10</y>
-     <width>631</width>
-     <height>81</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string> Welcome to LBTC Hostel Manage ment System</string>
-   </property>
-  </widget>
  </widget>
  <resources/>
  <connections/>

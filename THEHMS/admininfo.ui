@@ -29,7 +29,7 @@
 }</string>
    </property>
    <property name="text">
-    <string>HOSTEL MANAGEMENT SYSTEM</string>
+    <string>HOSTEL MANAGEMENT SYSTEM - ADMININFO </string>
    </property>
   </widget>
   <widget class="QPushButton" name="btn_adminInfo_Back">
@@ -46,19 +46,6 @@
    </property>
    <property name="icon">
     <iconset theme="QIcon::ThemeIcon::GoHome"/>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="AdmininfoHeading">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>160</y>
-     <width>571</width>
-     <height>41</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>ADMININFO</string>
    </property>
   </widget>
   <widget class="QTableWidget" name="tableWidget">

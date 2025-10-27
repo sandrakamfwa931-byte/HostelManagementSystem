@@ -16,15 +16,12 @@ AdminInfo::AdminInfo(QWidget *parent)
     , ui(new Ui::AdminInfo)
 {
     setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
-    //this->showFullScreen();
+
     setWindowTitle("v1.0");
     ui->setupUi(this);
-    setFixedSize(1056, 641);
+    //setFixedSize(1056, 641);
 
-
-
-
-    //Set background image
+    // Background
     this->setStyleSheet("QDialog {"
                         "background-image: url('C:/THEHMS/THEHMS/BackImage1.jpg');"
                         "background-repeat: no-repeat;"
@@ -32,93 +29,89 @@ AdminInfo::AdminInfo(QWidget *parent)
                         "background-size: cover;"
                         "}");
 
-    ui->btn_adminInfo_Back->setStyleSheet("font-size: 10px; color:white; padding:"
-                                          " 10px; background-color: rgb(81, 81, 121); "
-                                          "border: none; border-radius: 5px;");
-
-    // Style header button
+    // Styling
+    ui->btn_adminInfo_Back->setStyleSheet("font-size: 10px; color:white; padding: 10px; background-color: rgb(81, 81, 121); border: none; border-radius: 5px;");
     ui->Header->setStyleSheet("font-size: 20px; padding: 15px; background-color:#2E86C1; color: white;");
+    ui->tableWidget->setStyleSheet("QTableWidget { background-color: #2c2c2c; color: white; }");
 
-
-    ui->Header->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    // Create main layout
+    // Main layout
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
-     ui->Header->setContentsMargins(0, 0, 0, 0);
 
-    // Add header
+    // Header
     mainLayout->addWidget(ui->Header);
-    ui->Header->setGeometry(0,0,1056,641);
+
+    // Back button aligned right
+    QHBoxLayout *backLayout = new QHBoxLayout;
+    backLayout->addStretch();
+    backLayout->addWidget(ui->btn_adminInfo_Back);
+    mainLayout->addLayout(backLayout);
 
 
-    //Add Back Button
-    ui->btn_adminInfo_Back->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_adminInfo_Back->setGeometry(970,70,80,41);
-    mainLayout->addWidget(ui->btn_adminInfo_Back);
+    // Action buttons row (tight spacing, left-aligned under tableWidget)
+    QHBoxLayout *actionLayout = new QHBoxLayout;
+    actionLayout->setSpacing(5); // Minimal space between buttons
+    actionLayout->setContentsMargins(0, 0, 0, 0); // Remove extra margins
+
+    ui->btn_view_data->setMaximumWidth(93);
+    ui->btn_update->setMaximumWidth(93);
+    ui->btn_delete->setMaximumWidth(93);
+    ui->lineEdit_ID->setMaximumWidth(120);
+    ui->lineEdit_ID->setPlaceholderText("Enter ID");
+
+    actionLayout->addWidget(ui->btn_view_data);
+    actionLayout->addWidget(ui->btn_update);
+    actionLayout->addWidget(ui->lineEdit_ID);
+    actionLayout->addWidget(ui->btn_delete);
+
+    // Wrap in a container aligned to the left
+    QWidget *actionContainer = new QWidget;
+    actionContainer->setLayout(actionLayout);
+    actionContainer->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+
+    mainLayout->addWidget(actionContainer, 0, Qt::AlignLeft);
 
 
-    //Heading
-     ui->AdmininfoHeading->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->AdmininfoHeading->setGeometry(180,160,571,41);
-    mainLayout->addWidget(ui->AdmininfoHeading);
+    // Main content area: table on left, account section on right
+    QHBoxLayout *contentLayout = new QHBoxLayout;
 
+    // Left: Table
+    contentLayout->addWidget(ui->tableWidget, 2);
 
-     // Buttons
-    ui->btn_view_data->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_view_data->setGeometry(180,223,101,41);
-    mainLayout->addWidget(ui->btn_view_data);
+    // Right: Account section
+    QVBoxLayout *accountLayout = new QVBoxLayout;
 
-    ui->btn_update->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_update->setGeometry(330,223,111,41);
-    mainLayout->addWidget(ui->btn_update);
+    // Center icon between username and password
+    QHBoxLayout *iconCenterLayout = new QHBoxLayout;
+    iconCenterLayout->addStretch();
+    iconCenterLayout->addWidget(ui->btn_Account_Icon);
+    iconCenterLayout->addStretch();
+    accountLayout->addLayout(iconCenterLayout);
 
-    ui->lineEdit_ID->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->lineEdit_ID->setGeometry(490,220,131,41);
-    mainLayout->addWidget(ui->lineEdit_ID);
+    accountLayout->addSpacing(10);
+    accountLayout->addWidget(ui->lineEdit_username);
+    accountLayout->addWidget(ui->lineEdit_password);
 
+    // Compact buttons
+    ui->btn_submit->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+    ui->btn_reset->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+    ui->btn_submit->setMaximumWidth(73);
+    ui->btn_reset->setMaximumWidth(73);
 
-    ui->btn_delete->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_delete->setGeometry(640,220,111,41);
-    mainLayout->addWidget(ui->btn_delete);
+    QHBoxLayout *submitLayout = new QHBoxLayout;
+    submitLayout->addWidget(ui->btn_submit);
+    submitLayout->addWidget(ui->btn_reset);
+    accountLayout->addLayout(submitLayout);
 
-    //Account
-    ui->btn_Account_Icon->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_Account_Icon->setGeometry(840,200,111,71);
-    mainLayout->addWidget(ui->btn_Account_Icon);
+    contentLayout->addLayout(accountLayout, 1);
 
+    mainLayout->addLayout(contentLayout);
 
-    ui->lineEdit_username->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->lineEdit_username->setGeometry(760,310,271,51);
-    mainLayout->addWidget(ui->lineEdit_username);
-
-    ui->lineEdit_password->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->lineEdit_password->setGeometry(760,390,271,51);
-    mainLayout->addWidget(ui->lineEdit_password);
-
-
-    ui->btn_submit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_submit->setGeometry(760,480,101,41);
-    mainLayout->addWidget(ui->btn_submit);
-
-    ui->btn_reset->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->btn_reset->setGeometry(930,480,101,41);
-    mainLayout->addWidget(ui->btn_reset);
-
-
-    // Table widget
-    ui->tableWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    ui->tableWidget->setGeometry(180,270,571,251);
-    mainLayout->addWidget(ui->tableWidget);
-
-
-
-
-
-
-
-
-
-
+    // Apply layout
+    setLayout(mainLayout);
 }
+
+
+
 
 AdminInfo::~AdminInfo()
 {
